@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model ListOfGroupsModel
 @{
     ViewData["Title"] = "List groups";
@@ -30,7 +30,13 @@
                     <!-- This is where selected item id will be stored -->
                     <input type="hidden" name="groupId" data-seido-selected-item-id-target />
 
-                    <div class="col-md-12 themed-grid-head-col">Group Name</div>
+                    <!-- The page the user is on, so the same page is shown again after the post -->
+                    <input type="hidden" name="pagenr" value="@Model.ThisPageNr" />
+
+                    <div class="col-md-10 themed-grid-head-col">Group Name</div>
+                    <div class="col-md-2 themed-grid-head-col">
+                        <button asp-page-handler="ShowSelected" class="btn btn-success btn-sm" type="submit">Show selected</button>
+                    </div>
                 </div>
 
                 <div class="row mb-2 text-center">
@@ -39,10 +45,14 @@
                         {
                             @foreach (var item in Model.MusicGroups)
                             {
-                                <div class="col-md-12 themed-grid-col">
+                                <div class="col-md-10 themed-grid-col">
                                     <a asp-page="/ViewGroup" asp-route-id="@item.MusicGroupId">
                                         @item.Name
                                     </a>
+                                </div>
+                                <div class="col-md-2 themed-grid-col">
+                                    <!-- The key of the dictionary is the id of the group, not its position in the list -->
+                                    <input asp-for="CheckedGroups[item.MusicGroupId]" class="form-check-input" />
                                 </div>
                             }
                             <nav aria-label="Standard pagination example">
@@ -72,6 +82,19 @@
             </div>
         </div>
     </form>
+
+    @if (Model.SelectedGroups.Count > 0)
+    {
+        <div class="row mb-2 text-center">
+            <div class="col-md-12 themed-grid-head-col">Selected music groups</div>
+        </div>
+        @foreach (var item in Model.SelectedGroups)
+        {
+            <div class="row mb-2 text-center">
+                <div class="col-md-6 themed-grid-col">@item.Name</div>
+                <div class="col-md-3 themed-grid-col">@item.Genre</div>
+                <div class="col-md-3 themed-grid-col">@item.EstablishedYear</div>
+            </div>
+        }
+    }
 </div>
-
-

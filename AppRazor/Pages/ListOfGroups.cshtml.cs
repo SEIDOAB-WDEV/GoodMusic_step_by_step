@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 using Models.Interfaces;
@@ -31,12 +31,54 @@ namespace AppRazor.Pages
         [BindProperty]
         public string SearchFilter { get; set; } = null;
 
+        //Checkbox selection. The key is the MusicGroupId, the value tells if the group is ticked
+        [BindProperty]
+        public Dictionary<Guid, bool> CheckedGroups { get; set; } = new();
+
+        //The groups that were ticked when "Show selected" was clicked
+        public List<IMusicGroup> SelectedGroups { get; set; } = new();
+
         //will execute on a Get request
         public async Task<IActionResult> OnGetAsync(int pagenr, string search)
         {   
             ThisPageNr = pagenr;
             SearchFilter = search;
 
+            await ReadPageAsync();
+            SetChecked(new List<Guid>());
+
+            return Page();
+        }
+
+        public async Task<IActionResult> OnPostSearchAsync()
+        {
+            await ReadPageAsync();
+
+            //A new search starts without any ticked groups
+            SetChecked(new List<Guid>());
+
+            //Page is rendered as the postback is part of the form tag
+            return Page();
+        }
+
+        public async Task<IActionResult> OnPostShowSelectedAsync(int pagenr)
+        {
+            //The ids of the ticked groups. Only the key is needed, not the position in the list
+            var checkedIds = CheckedGroups.Where(c => c.Value).Select(c => c.Key).ToList();
+
+            //Read the same page again
+            ThisPageNr = pagenr;
+            await ReadPageAsync();
+
+            //Keep the groups ticked, and find the ticked groups on the page
+            SetChecked(checkedIds);
+            SelectedGroups = MusicGroups.Where(g => checkedIds.Contains(g.MusicGroupId)).ToList();
+
+            return Page();
+        }
+
+        private async Task ReadPageAsync()
+        {
             //Use the Service
             var resp = await _service.ReadMusicGroupsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
             MusicGroups = resp.PageItems;
@@ -44,8 +86,15 @@ namespace AppRazor.Pages
 
             //Pagination
             UpdatePagination(resp.DbItemsCount);
+        }
 
-            return Page();
+        private void SetChecked(List<Guid> checkedIds)
+        {
+            //One entry for every group on the page
+            CheckedGroups = MusicGroups.ToDictionary(g => g.MusicGroupId, g => checkedIds.Contains(g.MusicGroupId));
+
+            //The tag helpers show posted values before model values, so forget the posted ones
+            ModelState.Clear();
         }
 
         private void UpdatePagination(int nrOfItems)
@@ -55,20 +104,6 @@ namespace AppRazor.Pages
             PrevPageNr = Math.Max(0, ThisPageNr - 1);
             NextPageNr = Math.Min(NrOfPages - 1, ThisPageNr + 1);
             NrVisiblePages = Math.Min(10, NrOfPages);
-        }
-
-        public async Task<IActionResult> OnPostSearchAsync()
-        {
-            //Use the Service
-            var resp = await _service.ReadMusicGroupsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
-            MusicGroups = resp.PageItems;
-            NrOfGroups = resp.DbItemsCount;
-
-            //Pagination
-            UpdatePagination(resp.DbItemsCount);
-
-            //Page is rendered as the postback is part of the form tag
-            return Page();
         }
 
         //Inject services just like in WebApi
