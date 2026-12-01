@@ -1,5 +1,6 @@
-﻿@page
+@page
 @model ListOfGroupsModel
+@using Models.Interfaces
 @{
     ViewData["Title"] = "List groups";
 }
@@ -16,13 +17,15 @@
         <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
             <div class="col-md-7 col-lg-10">
                 <div class="row mb-2 text-center">
-                    <!-- Search filter-->
+                    <!-- Genre picker-->
                     <div class="row mb-2 text-center">
                         <div class="col-md-6 ">
-                            <input asp-for="SearchFilter" class="form-control" type="search" placeholder="Search" aria-label="Search">
+                            <select asp-for="SelectedGenre" asp-items="Html.GetEnumSelectList<MusicGenre>()" class="form-select" aria-label="Genre">
+                                <option value="">All genres</option>
+                            </select>
                         </div>
                         <div class="col-md-2 ">
-                            <button asp-page-handler="Search" class="btn btn-outline-success" type="submit">Search</button>
+                            <button asp-page-handler="Search" class="btn btn-outline-success" type="submit">Show</button>
                         </div>
                     </div>
                 </div>
@@ -48,19 +51,19 @@
                             <nav aria-label="Standard pagination example">
                                 <ul class="pagination">
                                     <li class="page-item">
-                                        <a class="page-link" asp-page="/ListOfGroups" asp-route-pagenr="@Model.PrevPageNr" asp-route-search="@Model.SearchFilter" aria-label="Previous">
+                                        <a class="page-link" asp-page="/ListOfGroups" asp-route-pagenr="@Model.PrevPageNr" asp-route-genre="@Model.SelectedGenre" aria-label="Previous">
                                             <span aria-hidden="true">&laquo;</span>
                                         </a>
                                     </li>
                                     @for (int i = 0; i < Model.NrVisiblePages; i++)
                                     {
                                         <li class="page-item">
-                                            <a class="page-link" asp-page="/ListOfGroups" asp-route-pagenr="@i" asp-route-search="@Model.SearchFilter">@(i + 1)</a>
+                                            <a class="page-link" asp-page="/ListOfGroups" asp-route-pagenr="@i" asp-route-genre="@Model.SelectedGenre">@(i + 1)</a>
                                         </li>
 
                                     }
                                     <li class="page-item">
-                                        <a class="page-link" asp-page="/ListOfGroups" asp-route-pagenr="@Model.NextPageNr" asp-route-search="@Model.SearchFilter" aria-label="Next">
+                                        <a class="page-link" asp-page="/ListOfGroups" asp-route-pagenr="@Model.NextPageNr" asp-route-genre="@Model.SelectedGenre" aria-label="Next">
                                             <span aria-hidden="true">&raquo;</span>
                                         </a>
                                     </li>
@@ -73,5 +76,3 @@
         </div>
     </form>
 </div>
-
-

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 using Models.Interfaces;
@@ -27,18 +27,18 @@ namespace AppRazor.Pages
         public int NextPageNr { get; set; } = 0;
         public int NrVisiblePages { get; set; } = 0;
 
-        //ModelBinding for the form
+        //ModelBinding for the form. null means all genres
         [BindProperty]
-        public string SearchFilter { get; set; } = null;
+        public MusicGenre? SelectedGenre { get; set; } = null;
 
         //will execute on a Get request
-        public async Task<IActionResult> OnGetAsync(int pagenr, string search)
+        public async Task<IActionResult> OnGetAsync(int pagenr, MusicGenre? genre)
         {   
             ThisPageNr = pagenr;
-            SearchFilter = search;
+            SelectedGenre = genre;
 
-            //Use the Service
-            var resp = await _service.ReadMusicGroupsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
+            //Use the Service. The name of the genre is used as the filter
+            var resp = await _service.ReadMusicGroupsAsync(UseSeeds, false, SelectedGenre?.ToString(), ThisPageNr, PageSize);
             MusicGroups = resp.PageItems;
             NrOfGroups = resp.DbItemsCount;
 
@@ -60,7 +60,7 @@ namespace AppRazor.Pages
         public async Task<IActionResult> OnPostSearchAsync()
         {
             //Use the Service
-            var resp = await _service.ReadMusicGroupsAsync(UseSeeds, false, SearchFilter, ThisPageNr, PageSize);
+            var resp = await _service.ReadMusicGroupsAsync(UseSeeds, false, SelectedGenre?.ToString(), ThisPageNr, PageSize);
             MusicGroups = resp.PageItems;
             NrOfGroups = resp.DbItemsCount;
 
