@@ -131,40 +131,104 @@
                 </div>
 
                 <div class="row g-1">
-                    <h3 class="pb-2">Albums</h3>
+                    <h3 class="pb-2">
+                        Albums
+                        <button class="btn btn-secondary btn-sm m-1" type="submit" asp-page-handler="AddAlbum" formnovalidate>New album</button>
+                    </h3>
 
                     <!-- This is where the id of the selected album will be stored -->
                     <input type="hidden" name="albumId" data-seido-selected-item-id-target />
 
                     <div class="row mb-2 text-center">
-                        <div class="col-md-8 themed-grid-head-col">Name</div>
+                        <div class="col-md-5 themed-grid-head-col">Name</div>
                         <div class="col-md-2 themed-grid-head-col">Release Year</div>
-                        <div class="col-md-2 themed-grid-head-col"></div>
+                        <div class="col-md-2 themed-grid-head-col">Copies sold</div>
+                        <div class="col-md-3 themed-grid-head-col"></div>
                     </div>
 
                     @for (int k = 0; k < Model.MusicGroupInput.Albums.Count; k++)
                     {
+                        var album = Model.MusicGroupInput.Albums[k];
                         <div class="row mb-2 text-center">
 
                             <!-- Hidden fields so the list is preserved by the Modelbinder -->
-                            <input asp-for="MusicGroupInput.Albums[k].AlbumId" value="@Model.MusicGroupInput.Albums[k].AlbumId" type="hidden" />
-                            <input asp-for="MusicGroupInput.Albums[k].AlbumName" value="@Model.MusicGroupInput.Albums[k].AlbumName" type="hidden" />
-                            <input asp-for="MusicGroupInput.Albums[k].ReleaseYear" value="@Model.MusicGroupInput.Albums[k].ReleaseYear" type="hidden" />
+                            <input asp-for="MusicGroupInput.Albums[k].StatusIM" value="@album.StatusIM" type="hidden" />
+                            <input asp-for="MusicGroupInput.Albums[k].IsEditing" value="@album.IsEditing" type="hidden" />
+                            <input asp-for="MusicGroupInput.Albums[k].AlbumId" value="@album.AlbumId" type="hidden" />
 
-                            <div class="col-md-8 themed-grid-col">@Model.MusicGroupInput.Albums[k].AlbumName</div>
-                            <div class="col-md-2 themed-grid-col">@Model.MusicGroupInput.Albums[k].ReleaseYear</div>
-                            <div class="col-md-2 themed-grid-col">
-                                <!-- Empty button, to be implemented in an exercise -->
-                                <button class="btn btn-secondary btn-sm m-1" type="button">Edit</button>
+                            @if (album.IsEditing)
+                            {
+                                <!-- Edit mode: these inputs are the ones that are bound, so no hidden fields for them -->
+                                <div class="col-md-5 themed-grid-col">
+                                    <input type="text" class="form-control form-control-sm" asp-for="MusicGroupInput.Albums[k].AlbumName" />
+                                    <span asp-validation-for="MusicGroupInput.Albums[k].AlbumName" class="invalid-feedback"></span>
+                                </div>
+                                <div class="col-md-2 themed-grid-col">
+                                    <input type="text" class="form-control form-control-sm" asp-for="MusicGroupInput.Albums[k].ReleaseYear" />
+                                    <span asp-validation-for="MusicGroupInput.Albums[k].ReleaseYear" class="invalid-feedback"></span>
+                                </div>
+                                <div class="col-md-2 themed-grid-col">
+                                    <input type="text" class="form-control form-control-sm" asp-for="MusicGroupInput.Albums[k].CopiesSold" />
+                                    <span asp-validation-for="MusicGroupInput.Albums[k].CopiesSold" class="invalid-feedback"></span>
+                                </div>
+                                <div class="col-md-3 themed-grid-col">
+                                    <button class="btn btn-primary btn-sm m-1" type="submit" asp-page-handler="OkAlbum"
+                                            data-seido-selected-item-id="@album.AlbumId">
+                                        Ok
+                                    </button>
+                                    <button class="btn btn-secondary btn-sm m-1" type="submit" asp-page-handler="CancelAlbum" formnovalidate
+                                            data-seido-selected-item-id="@album.AlbumId">
+                                        Cancel
+                                    </button>
+                                </div>
+                            }
+                            else
+                            {
+                                <!-- Not in edit mode: hidden fields keep the values -->
+                                <input asp-for="MusicGroupInput.Albums[k].AlbumName" value="@album.AlbumName" type="hidden" />
+                                <input asp-for="MusicGroupInput.Albums[k].ReleaseYear" value="@album.ReleaseYear" type="hidden" />
+                                <input asp-for="MusicGroupInput.Albums[k].CopiesSold" value="@album.CopiesSold" type="hidden" />
 
-                                <!-- Button to trigger modal confirmation, the modal is in the form tag below -->
-                                <button class="btn btn-danger btn-sm m-1" type="button"
-                                        data-bs-toggle="modal" data-bs-target="#delAlbumModal"
-                                        data-seido-modal-body="@Model.MusicGroupInput.Albums[k].AlbumName is about to be deleted."
-                                        data-seido-selected-item-id="@Model.MusicGroupInput.Albums[k].AlbumId">
-                                    Del
-                                </button>
-                            </div>
+                                @if (album.StatusIM == EditGroupModel.StatusIM.Deleted)
+                                {
+                                    <!-- Deleted in the list, but not in the database until the group is saved -->
+                                    <div class="col-md-5 themed-grid-col text-decoration-line-through text-body-secondary">@album.AlbumName</div>
+                                    <div class="col-md-2 themed-grid-col text-decoration-line-through text-body-secondary">@album.ReleaseYear</div>
+                                    <div class="col-md-2 themed-grid-col text-decoration-line-through text-body-secondary">@album.CopiesSold</div>
+                                    <div class="col-md-3 themed-grid-col"></div>
+                                }
+                                else
+                                {
+                                    <div class="col-md-5 themed-grid-col">
+                                        @album.AlbumName
+                                        @if (album.StatusIM == EditGroupModel.StatusIM.Inserted)
+                                        {
+                                            <span class="badge text-bg-success">new</span>
+                                        }
+                                        else if (album.StatusIM == EditGroupModel.StatusIM.Modified)
+                                        {
+                                            <span class="badge text-bg-warning">changed</span>
+                                        }
+                                    </div>
+                                    <div class="col-md-2 themed-grid-col">@album.ReleaseYear</div>
+                                    <div class="col-md-2 themed-grid-col">@album.CopiesSold</div>
+                                    <div class="col-md-3 themed-grid-col">
+                                        <!-- Edit mode is switched on in the page model, so this button posts -->
+                                        <button class="btn btn-secondary btn-sm m-1" type="submit" asp-page-handler="EditAlbum" formnovalidate
+                                                data-seido-selected-item-id="@album.AlbumId">
+                                            Edit
+                                        </button>
+
+                                        <!-- Button to trigger modal confirmation, the modal is in the form tag below -->
+                                        <button class="btn btn-danger btn-sm m-1" type="button"
+                                                data-bs-toggle="modal" data-bs-target="#delAlbumModal"
+                                                data-seido-modal-body="@album.AlbumName is about to be deleted."
+                                                data-seido-selected-item-id="@album.AlbumId">
+                                            Del
+                                        </button>
+                                    </div>
+                                }
+                            }
                         </div>
                     }
 
