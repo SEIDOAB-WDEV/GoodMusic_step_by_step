@@ -66,7 +66,15 @@
                 </div>
 
                 <div class="row g-1">
-                    <h3 class="pb-2">Artists</h3>
+                    <h3 class="pb-2">
+                        Artists
+                        @if (Model.MusicGroupInput.MusicGroupId != Guid.Empty)
+                        {
+                            <!-- A new group is not saved yet, so there is no MusicGroupId to pass -->
+                            <a class="btn btn-secondary btn-sm m-1" asp-page="/Members/EditArtist"
+                               asp-route-musicGroupId="@Model.MusicGroupInput.MusicGroupId">New artist</a>
+                        }
+                    </h3>
 
                     <!-- This is where the id of the selected artist will be stored -->
                     <input type="hidden" name="artistId" data-seido-selected-item-id-target />
@@ -87,8 +95,9 @@
 
                             <div class="col-md-10 themed-grid-col">@Model.MusicGroupInput.Artists[k].FirstName @Model.MusicGroupInput.Artists[k].LastName</div>
                             <div class="col-md-2 themed-grid-col">
-                                <!-- Empty button, to be implemented in an exercise -->
-                                <button class="btn btn-secondary btn-sm m-1" type="button">Edit</button>
+                                <a class="btn btn-secondary btn-sm m-1" asp-page="/Members/EditArtist"
+                                   asp-route-musicGroupId="@Model.MusicGroupInput.MusicGroupId"
+                                   asp-route-artistId="@Model.MusicGroupInput.Artists[k].ArtistId">Edit</a>
 
                                 <!-- Button to trigger modal confirmation, the modal is in the form tag below -->
                                 <button class="btn btn-danger btn-sm m-1" type="button"
