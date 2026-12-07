@@ -488,18 +488,3 @@ git commit -m "AppRazor: EditArtist page to create and edit an artist"
 - [ ] `EditArtist` has **no** hidden inputs, no `StatusIM`, no `PageHeader`, and only one post handler, `OnPostAsync`.
 - [ ] `dotnet build GoodMusic.slnx` gives 0 errors, and the work is committed.
 
----
-
-# Extra
-
-When is the simple pattern **not** enough? Think about it and discuss:
-
-1. What if the artist page also had a **list of albums** to edit in the same form? Which of the six parts from Part 0 would you need again?
-2. Both ids are visible in the URL, and the user can change them. In this exercise it does not matter. What would you have to check in `OnPostAsync` if only the **members of a group** were allowed to edit its artists (see the security branches later in the course)?
-
-<details>
-<summary>Hints</summary>
-
-1. Hidden inputs for the rows, partial validation (`IsValidPartially`) and probably a reload of the lists when the page is shown again. The more of the form that comes from lists, the more of the `EditGroup` pattern you need.
-2. That the artist **belongs to** the group in `MusicGroupId` (and that the user may edit that group), on the server, in the POST. Never trust values that come from the URL or the form.
-</details>
