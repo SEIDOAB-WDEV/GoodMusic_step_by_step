@@ -13,26 +13,23 @@ namespace AppRazor.Pages
         readonly IArtistsService _art_service = null;
         readonly ILogger<EditArtistModel> _logger = null;
 
-        //Passed in the query string, for example /Members/EditArtist?musicGroupId=...&artistId=...
-        //SupportsGet makes the model binder read them on GET as well as on POST.
-        //The form below has no action, so it posts to the same url and the query string follows along.
-        [BindProperty(SupportsGet = true)]
+        //Set by the handlers from the query string, so the page can use them
         public Guid MusicGroupId { get; set; }
-
-        //No artistId in the query string means that we create a new artist
-        [BindProperty(SupportsGet = true)]
-        public Guid? ArtistId { get; set; }
-
-        public bool IsNew => !ArtistId.HasValue;
+        public bool IsNew { get; set; }
 
         //InputModel (IM) contains ONLY the properties that are bound to the <form> tag
         [BindProperty]
         public ArtistIM ArtistInput { get; set; }
 
         #region HTTP Requests
-        public async Task<IActionResult> OnGetAsync()
+        //The handler parameters are bound from the query string, for example /Members/EditArtist?musicGroupId=...&artistId=...
+        //No artistId in the query string means that we create a new artist
+        public async Task<IActionResult> OnGetAsync(Guid musicGroupId, Guid? artistId)
         {
-            if (MusicGroupId == Guid.Empty) return BadRequest("musicGroupId is required");
+            if (musicGroupId == Guid.Empty) return BadRequest("musicGroupId is required");
+
+            MusicGroupId = musicGroupId;
+            IsNew = !artistId.HasValue;
 
             if (IsNew)
             {
@@ -40,17 +37,21 @@ namespace AppRazor.Pages
             }
             else
             {
-                var artist = await _art_service.ReadArtistAsync(ArtistId.Value, false);
+                var artist = await _art_service.ReadArtistAsync(artistId.Value, false);
                 ArtistInput = new ArtistIM(artist.Item);
             }
 
             return Page();
         }
 
-        //The only post handler, so it needs no name and the save button needs no asp-page-handler
-        public async Task<IActionResult> OnPostAsync()
+        //The only post handler, so it needs no name and the save button needs no asp-page-handler.
+        //The form has no action, so it posts to the same url and the query string follows along.
+        public async Task<IActionResult> OnPostAsync(Guid musicGroupId, Guid? artistId)
         {
-            if (MusicGroupId == Guid.Empty) return BadRequest("musicGroupId is required");
+            if (musicGroupId == Guid.Empty) return BadRequest("musicGroupId is required");
+
+            MusicGroupId = musicGroupId;
+            IsNew = !artistId.HasValue;
 
             if (ArtistInput.BirthDay > DateTime.Today)
             {
@@ -69,13 +70,13 @@ namespace AppRazor.Pages
             else
             {
                 //Read the artist so it can be updated, non-flat to keep its music groups
-                var artist = (await _art_service.ReadArtistAsync(ArtistId.Value, false)).Item;
+                var artist = (await _art_service.ReadArtistAsync(artistId.Value, false)).Item;
 
                 artist = ArtistInput.UpdateModel(artist);
                 await _art_service.UpdateArtistAsync(new ArtistCUdto(artist));
             }
 
-            return RedirectToPage("/Members/EditGroup", new { id = MusicGroupId });
+            return RedirectToPage("/Members/EditGroup", new { id = musicGroupId });
         }
         #endregion
 
