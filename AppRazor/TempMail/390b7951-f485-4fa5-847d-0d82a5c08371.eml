@@ -1,0 +1,9 @@
+From: test@test.com
+Date: Tue, 15 Dec 2026 14:31:35 +0100
+Subject: Confirm your email
+Message-Id: <AIQXDWNC3VU4.R1RQ1S1DYZGE@fe>
+To: demo@demo.se
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+Please confirm your account by <a href=''>clicking here</a>.
