@@ -108,7 +108,7 @@ app.MapRazorPages();
 In `AppRazor.csproj`, the following reference is needed (it is already present, together with the project references to `Configuration`, `Encryptions`, `Models` and `Services`):
 
 ```xml
-<PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.13" />
+<PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.16" />
 ```
 
 The package contains the default Identity user interface (Razor class library with the pages `Account/Login`, `Register`, `Manage/…` under the *Identity* area) and brings in the Identity services.
@@ -187,7 +187,7 @@ app.MapDefaultControllerRoute();
 In `AppMvc.csproj`, the following reference is needed (it is already present, together with the project references to `Configuration`, `Encryptions`, `Models` and `Services`):
 
 ```xml
-<PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.13" />
+<PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.16" />
 ```
 
 ### 6. Configure Identity Services
