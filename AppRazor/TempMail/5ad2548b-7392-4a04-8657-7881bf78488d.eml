@@ -1,0 +1,9 @@
+From: test@test.com
+Date: Wed, 16 Dec 2026 09:54:14 +0100
+Subject: Confirm your email
+Message-Id: <23Q0CDKL3VU4.C6P50UR0Q85V3@martins-mbp-2021.local>
+To: b@b.se
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+Please confirm your account by <a href=''>clicking here</a>.

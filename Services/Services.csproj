@@ -11,4 +11,8 @@
     <ProjectReference Include="..\DbRepos\DbRepos.csproj" />
     <ProjectReference Include="..\Models\Models.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MailKit" Version="4.18.1" />
+  </ItemGroup>
 </Project>

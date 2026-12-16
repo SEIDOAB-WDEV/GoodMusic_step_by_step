@@ -1,0 +1,9 @@
+From: test@test.com
+Date: Wed, 16 Dec 2026 10:25:08 +0100
+Subject: Confirm your email
+Message-Id: <GUXLWVSL3VU4.6TB53LFPRWIC3@martins-mbp-2021.local>
+To: d@d.se
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+Please confirm your account by <a href='https://localhost:5101/Account/ConfirmEmail?userId=8bae759e-3a09-4925-df99-08df5b564003&code=Q2ZESjhJSER6VURQb3lsQnZCbzdhOU50K3JSTWw2Y08vN0NQMHM4VGZTWEt6VmhDaWpKY1FFSlUxajN1TFVFVWkzM3BRK0xnV2hSTklnSGVIUkxIQVJBaXhMRWtvellTMHI0SDkzVldWT2Z2MUkyeDQ2dWpkZlZXcFR4UHEydlJuMFhEazVYb3VCdUNzeHd3WXRMRk1nZk8vMllKYkV3b3lBWVpldTFkcmd5cmVOOExOSzQ1R1pUbnY3bG5zTEJaMG5SR0hubmJnVGVUMWcxOGIwOXZZcFh0empEcFRJTFhpSjRDSXdZRXlCcno1cGtGcks4cDlMMW4vaXViWFdvS1lGVWhxUT09&returnUrl=%2F'>clicking here</a>.

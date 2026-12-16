@@ -30,7 +30,7 @@ builder.Services.AddDefaultIdentity<User>(options => {
     options.Password.RequireLowercase = false;
     options.Password.RequireNonAlphanumeric = false;
     options.Password.RequireUppercase = false;
-    options.SignIn.RequireConfirmedAccount = false;
+    options.SignIn.RequireConfirmedAccount = true;
 }).AddEntityFrameworkStores<DbContext.MainDbContext>();
 
 
@@ -55,6 +55,8 @@ builder.Services.AddScoped<IAdminService, AdminServiceDb>();
 builder.Services.AddScoped<IMusicGroupsService, MusicGroupsServiceDb>();
 builder.Services.AddScoped<IAlbumsService, AlbumsServiceDb>();
 builder.Services.AddScoped<IArtistsService, ArtistsServiceDb>();
+
+builder.Services.AddTransient<Microsoft.AspNetCore.Identity.UI.Services.IEmailSender, EmailService>();
 #endregion
 
 var app = builder.Build();
