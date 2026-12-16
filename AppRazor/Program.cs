@@ -5,6 +5,7 @@ using DbRepos;
 using Encryption.Extensions;
 using Microsoft.Extensions.Options;
 using Configuration.Options;
+using Models.Authorization;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages();
@@ -21,6 +22,17 @@ builder.Services.AddUserBasedDbContext();
 // adding version and environment info
 builder.Services.AddVersionInfo();
 builder.Services.AddEnvironmentInfo();
+
+
+// Add IdentityServices to DbContext.MainDbContext
+builder.Services.AddDefaultIdentity<User>(options => {
+    options.Password.RequireDigit = false;
+    options.Password.RequireLowercase = false;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequireUppercase = false;
+    options.SignIn.RequireConfirmedAccount = false;
+}).AddEntityFrameworkStores<DbContext.MainDbContext>();
+
 
 #region Injecting a dependency service to read MusicWebApi
 builder.Services.AddHttpClient(name: "MusicWebApi", configureClient: options =>
