@@ -1,0 +1,9 @@
+From: test@test.com
+Date: Mon, 21 Dec 2026 10:00:06 +0100
+Subject: Confirm your email
+Message-Id: <WZJAEKQ45VU4.1RCYZSUQT1OQ2@martins-mbp-2021.local>
+To: santa@northpole.se
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+Please confirm your account by <a href='https://localhost:5101/Account/ConfirmEmail?userId=9d490fb0-d3ea-4bdf-8f2b-08df5f40ced6&code=Q2ZESjhJSER6VURQb3lsQnZCbzdhOU50K3JUQ05TVGkvT0dvNDd5dmYyVHFXQzNLTmZyM1l6MnltL0FXbWg5VC9wYitleVhEa1VLRXVGZjNnQkRwdjZnSG5TT1U1OUowN3RFRHVlL3JDaGpBSlVXSm8vTXJuaVorSWo4ME9JdmY1Zk45b0xOME1PVUxQSU9lRUN2OU9sL3ByMUJWOFowYk1wRkNhL3FVRDduWG0rc0lYQU51V3dkVW1relZ2bG5yWEUwUFM4dWtnejIrQmZ4LzFnL3hZWnVjVnkrWlhzYms5YWcyd3JPeUFWMEYxZzgyZzB5R1NOZ2dJL0NjbU5vQUdKc3J4Zz09&returnUrl=%2F'>clicking here</a>.
