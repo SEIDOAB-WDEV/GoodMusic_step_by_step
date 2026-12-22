@@ -1,0 +1,9 @@
+From: test@test.com
+Date: Tue, 22 Dec 2026 09:12:30 +0100
+Subject: Confirm your email
+Message-Id: <ESG55DEF5VU4.XE16Y6G59L772@martins-mbp-2021.local>
+To: nisse1@northpole.se
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+Please confirm your account by <a href='https://localhost:5101/Account/ConfirmEmail?userId=08f37cf2-0cc5-445a-d827-08df60035349&code=Q2ZESjhJSER6VURQb3lsQnZCbzdhOU50K3JTMzdaUThnN0hZS2JBbHVMNnQ1ZGN4NWhqR1NJRitwbS9hU0lPa2pYTzIwV0RkRnVlc1JLamtDZ1BnaEQ0SmZIWSswT2gyTDhFZUdHRlJ5TDVNUHVncmpidGVVRjNnMnVFWGIvY1hkaFBwZlFuTmIyeWZFWTg5Uy90RExhNGpYL1dObm9DeFhHYnFkRDNFSHd1eVNJK1U4NUx6R2FMdDlZeGhGODNzZi9zR291d0IyNmpaSDgramdFK2xhS01CUUZYS2htb01xejh4SXFLRHd5R3crNjJhN1BicDZONmp4N3BKaisxblpXUkFhUT09&returnUrl=%2F'>clicking here</a>.
